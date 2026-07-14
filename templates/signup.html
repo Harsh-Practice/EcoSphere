@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign Up – EcoSphere{% endblock %}
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="eyebrow">Join EcoSphere</div>
+        <h2>Create your account</h2>
+        <p class="auth-sub">Start tracking your footprint and finding carpools.</p>
+        <form method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-user-plus"></i> Sign Up</button>
+        </form>
+        <p class="auth-foot">Already have an account? <a href="{{ url_for('login') }}" style="color: var(--forest); font-weight:700;">Login</a></p>
+    </div>
+</div>
+{% endblock %}

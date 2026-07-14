@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EcoSphere – Sustainable Lifestyle Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark"><i class="fa-solid fa-leaf"></i></span>
+                EcoSphere
+            </a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('calculate') }}">Calculate</a></li>
+                <li><a href="{{ url_for('tips') }}">Carpool</a></li>
+                <li><a href="{{ url_for('learn_more') }}">Learn More</a></li>
+                {% if session.user_id %}
+                <li><a href="{{ url_for('profile') }}">Profile</a></li>
+                <li>
+                    <form action="{{ url_for('logout') }}" method="post" style="margin:0;">
+                        <button type="submit" class="nav-cta" style="border:none;cursor:pointer;font:inherit;">Logout</button>
+                    </form>
+                </li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a class="nav-cta" href="{{ url_for('signup') }}">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <span class="brand-mark"><i class="fa-solid fa-leaf"></i></span>
+                        EcoSphere
+                    </div>
+                    <p style="color:rgba(255,255,255,0.6); max-width: 34ch;">Track your footprint, share the ride, and build habits that add up to a cooler planet.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}#features">Features</a></li>
+                        <li><a href="{{ url_for('index') }}#about">About</a></li>
+                        <li><a href="{{ url_for('calculate') }}">Calculate</a></li>
+                        <li><a href="{{ url_for('tips') }}">Carpool</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect</h5>
+                    <ul>
+                        <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="mailto:hello@ecosphere.app">Contact</a></li>
+                        <li><a href="{{ url_for('learn_more') }}">Learn More</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 EcoSphere. All rights reserved.</span>
+                <span class="made-by">Made by <strong>Harsh Singh</strong></span>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

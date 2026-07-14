@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Your Profile – EcoSphere{% endblock %}
+{% block content %}
+<section class="section profile-shell">
+    <div class="container">
+        <div class="section-head left" style="margin-bottom:32px;">
+            <div class="eyebrow">Profile</div>
+            <h2>Your EcoSphere profile</h2>
+        </div>
+
+        <div class="profile-layout">
+            <div>
+                <form id="profileForm" class="profile-form" method="POST" action="{{ url_for('profile') }}" style="display:{{ 'block' if not user.profile else 'none' }};">
+                    <h2>Create Your Profile</h2>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" value="{{ user.profile.name if user.profile else '' }}" required>
+
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" value="{{ user.profile.title if user.profile else '' }}" required>
+
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required>{{ user.profile.description if user.profile else '' }}</textarea>
+
+                    <label for="twitter">Twitter URL</label>
+                    <input type="url" id="twitter" name="twitter" value="{{ user.profile.twitter if user.profile else '' }}">
+
+                    <label for="linkedin">LinkedIn URL</label>
+                    <input type="url" id="linkedin" name="linkedin" value="{{ user.profile.linkedin if user.profile else '' }}">
+
+                    <label for="github">GitHub URL</label>
+                    <input type="url" id="github" name="github" value="{{ user.profile.github if user.profile else '' }}">
+
+                    <button type="submit" class="btn btn-primary btn-block">Save Profile</button>
+                </form>
+
+                <div class="profile-card" id="profileCard" style="display:{{ 'block' if user.profile else 'none' }};">
+                    <img src="{{ url_for('static', filename='user.jpg') }}" alt="Profile Picture" class="profile-img" id="profileImage">
+                    <h2 class="name" id="userName">{{ user.profile.name if user.profile else '' }}</h2>
+                    <p class="title" id="userTitle">{{ user.profile.title if user.profile else '' }}</p>
+                    <p class="description" id="userDescription">{{ user.profile.description if user.profile else '' }}</p>
+                    <div class="card-footer">
+                        <a href="{{ user.profile.twitter if user.profile else '#' }}" id="twitterLink" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="{{ user.profile.linkedin if user.profile else '#' }}" id="linkedinLink" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="{{ user.profile.github if user.profile else '#' }}" id="githubLink" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                    <button type="button" id="editProfileBtn" class="btn btn-outline" style="margin-top:18px;" onclick="document.getElementById('profileForm').style.display='block'; document.getElementById('profileCard').style.display='none';">Edit Profile</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="stat-strip">
+                    <div class="stat-tile">
+                        <div class="n">{{ last_footprint | round(1) if last_footprint is not none else '—' }}</div>
+                        <div class="l">Total Footprint (kg CO&#8322;e)</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="n">{{ carpool_trips }}</div>
+                        <div class="l">Carpool Trips</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="n"><i class="fa-solid fa-seedling"></i></div>
+                        <div class="l">Sustainability Level</div>
+                    </div>
+                </div>
+                <div style="text-align:center;">
+                    <span class="level-badge"><i class="fa-solid fa-medal"></i> {{ sustainability_level }}</span>
+                </div>
+
+                <div class="dash-card" style="margin-top:24px;">
+                    <h4>About Your Stats</h4>
+                    <p style="margin:0;">Your total footprint reflects your most recent calculation, and carpool trips count rides joined during this session. Calculate your footprint and join a carpool to see these update.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

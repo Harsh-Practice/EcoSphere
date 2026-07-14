@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Calculate Your Footprint – EcoSphere{% endblock %}
+{% block content %}
+<section class="section calc-shell">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow" style="justify-content:center;">Calculator</div>
+            <h2>Calculate your carbon footprint</h2>
+            <p>Answer a few questions about your daily habits to get your score and personal suggestions.</p>
+        </div>
+
+        <div class="calc-card">
+            <form method="post">
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label for="milesDriven"><i class="fa-solid fa-road"></i> Miles Driven (per week)</label>
+                        <input type="number" class="form-control" id="milesDriven" name="milesDriven" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fuelEfficiency"><i class="fa-solid fa-gas-pump"></i> Fuel Efficiency (mpg)</label>
+                        <input type="number" class="form-control" id="fuelEfficiency" name="fuelEfficiency" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="publicTransport"><i class="fa-solid fa-bus"></i> Public Transport (hrs/week)</label>
+                        <input type="number" class="form-control" id="publicTransport" name="publicTransport" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="electricityBill"><i class="fa-solid fa-bolt"></i> Electricity Bill (kWh/month)</label>
+                        <input type="number" class="form-control" id="electricityBill" name="electricityBill" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="heatingType"><i class="fa-solid fa-fire"></i> Heating Type</label>
+                        <select class="form-control" id="heatingType" name="heatingType" required>
+                            <option value="gas">Gas</option>
+                            <option value="electric">Electric</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="householdSize"><i class="fa-solid fa-people-roof"></i> Household Size</label>
+                        <input type="number" class="form-control" id="householdSize" name="householdSize" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="meatConsumption"><i class="fa-solid fa-drumstick-bite"></i> Meat Meals (per week)</label>
+                        <input type="number" class="form-control" id="meatConsumption" name="meatConsumption" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dairyConsumption"><i class="fa-solid fa-cheese"></i> Dairy Meals (per week)</label>
+                        <input type="number" class="form-control" id="dairyConsumption" name="dairyConsumption" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="localFood"><i class="fa-solid fa-carrot"></i> Buy Local Food?</label>
+                        <select class="form-control" id="localFood" name="localFood" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trashBags"><i class="fa-solid fa-trash"></i> Trash Bags (per month)</label>
+                        <input type="number" class="form-control" id="trashBags" name="trashBags" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="recycle"><i class="fa-solid fa-recycle"></i> Do You Recycle?</label>
+                        <select class="form-control" id="recycle" name="recycle" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="compost"><i class="fa-solid fa-seedling"></i> Do You Compost?</label>
+                        <select class="form-control" id="compost" name="compost" required>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:12px;">
+                    <i class="fa-solid fa-calculator"></i> Calculate My Footprint
+                </button>
+            </form>
+        </div>
+
+        {% if carbon_footprint is defined %}
+        <div class="result-wrap">
+            <div class="score-card reveal in-view">
+                <div class="eyebrow" style="justify-content:center; color: rgba(255,255,255,0.7);">Your Carbon Score</div>
+                <div><span class="score-value">{{ carbon_footprint | round(1) }}</span><span class="score-unit">kg CO&#8322;e / week</span></div>
+                <div class="score-tag">
+                    {% if carbon_footprint < 30 %}
+                        <i class="fa-solid fa-circle-check"></i> Lower than average
+                    {% else %}
+                        <i class="fa-solid fa-triangle-exclamation"></i> Higher than average
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <h4>Today's Emission</h4>
+                    <p style="margin:0; color: var(--charcoal); font-weight:600;">{{ (carbon_footprint / 7) | round(2) }} kg CO&#8322;e estimated per day, based on this week's habits.</p>
+                </div>
+                <div class="dash-card">
+                    <h4>Weekly Trend</h4>
+                    <div class="trend-bars">
+                        <div class="bar" style="height: 55%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 40%;"></div>
+                        <div class="bar" style="height: 85%;"></div>
+                        <div class="bar" style="height: 60%;"></div>
+                        <div class="bar" style="height: 75%;"></div>
+                        <div class="bar" style="height: 50%;"></div>
+                    </div>
+                    <div class="trend-labels">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </div>
+                <div class="dash-card" style="grid-column: 1 / -1;">
+                    <h4>Suggestions</h4>
+                    <ul class="suggestion-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Use public transport a few days a week</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Join a carpool for your regular commute</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Reduce electricity usage during peak hours</li>
+                    </ul>
+                </div>
+                <div class="dash-card chart-card">
+                    <h4>Comparison with Global Emissions</h4>
+                    <p style="font-size:0.85rem;">Global CO&#8322; emissions for 2023 reached 35.8 Gt CO&#8322;.</p>
+                    <img src="data:image/png;base64,{{ chart_url }}" alt="Carbon Emission Comparison Chart">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

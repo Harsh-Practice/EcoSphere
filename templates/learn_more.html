@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Learn More – EcoSphere{% endblock %}
+{% block content %}
+
+<section class="hero" style="padding-bottom: 40px;">
+    <div class="container" style="display:block; text-align:center;">
+        <div class="eyebrow" style="justify-content:center;">Learn More</div>
+        <h1 style="font-size: clamp(2rem, 4vw, 2.8rem);">Understanding carbon emissions</h1>
+        <p class="lead" style="margin: 0 auto;">Carbon emissions are a major driver of climate change — here's where they come from and what actually helps.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="matter-grid">
+            <div class="reveal">
+                <h2>Where emissions come from</h2>
+                <p>Carbon emissions are produced by burning fossil fuels such as coal, oil, and natural gas for energy, transportation, heating, and manufacturing. Everyday choices — how we get to work, what we eat, how we heat our homes — all add up.</p>
+                <h2 style="margin-top: 32px;">What actually helps</h2>
+                <ul class="about-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Use energy-efficient appliances and vehicles</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Switch to renewable energy sources like solar and wind power</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Support policies that promote sustainability and conservation</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Reduce, reuse, and recycle waste</li>
+                </ul>
+                <p>By taking these steps, individuals, communities, and governments can work together to slow climate change and build a more sustainable future.</p>
+                <a href="{{ url_for('calculate') }}" class="btn btn-primary"><i class="fa-solid fa-calculator"></i> Calculate Your Footprint</a>
+            </div>
+            <div class="matter-media reveal">
+                <img src="{{ url_for('static', filename='carbon.jpeg') }}" alt="Carbon emissions">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

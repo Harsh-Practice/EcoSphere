@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Carpool & Tips – EcoSphere{% endblock %}
+{% block content %}
+
+<section class="section">
+    <div class="container">
+        <div class="section-head left" style="margin-bottom:32px;">
+            <div class="eyebrow">Carpool & Tips</div>
+            <h2>Reduce Your Carbon Footprint</h2>
+        </div>
+
+        <ul class="tips-list">
+            <li><i class="fa-solid fa-bus"></i> Use public transportation or carpool whenever possible.</li>
+            <li><i class="fa-solid fa-recycle"></i> Reduce, reuse, and recycle to minimize waste.</li>
+            <li><i class="fa-solid fa-lightbulb"></i> Switch to energy-efficient appliances and light bulbs.</li>
+            <li><i class="fa-solid fa-leaf"></i> Consider a plant-based diet or reduce meat and dairy consumption.</li>
+            <li><i class="fa-solid fa-store"></i> Support and buy from local and sustainable businesses.</li>
+            <li><i class="fa-solid fa-plug"></i> Conserve energy by turning off lights and unplugging devices when not in use.</li>
+            <li><i class="fa-solid fa-tree"></i> Plant trees and support reforestation projects.</li>
+        </ul>
+
+        <div class="section-head left" style="margin: 56px 0 24px;">
+            <h2>Carpooling</h2>
+            <p>Sharing a ride with people heading the same way cuts traffic, emissions, and cost — while making the commute a little more social.</p>
+        </div>
+
+        <h3>Create or Join a Carpool</h3>
+        {% if session.user_id %}
+        <div class="calc-card" style="padding: 30px;">
+            <form method="post" action="{{ url_for('tips') }}">
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label for="carpoolName">Carpool Name</label>
+                        <input type="text" class="form-control" id="carpoolName" name="carpoolName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupLocation">Pickup Location</label>
+                        <input type="text" class="form-control" id="pickupLocation" name="pickupLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" class="form-control" id="destination" name="destination" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="availableSeats">Available Seats</label>
+                        <input type="number" class="form-control" id="availableSeats" name="availableSeats" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departureTime">Departure Time</label>
+                        <input type="time" class="form-control" id="departureTime" name="departureTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="distance">Distance (km)</label>
+                        <input type="number" step="0.1" class="form-control" id="distance" name="distance" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicleType">Vehicle Type</label>
+                        <select class="form-control" id="vehicleType" name="vehicleType" required>
+                            <option value="four_wheeler">Four Wheeler</option>
+                            <option value="two_wheeler">Two Wheeler</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:8px;"><i class="fa-solid fa-car-side"></i> Create / Join Carpool</button>
+            </form>
+        </div>
+        {% else %}
+        <p>Please <a href="{{ url_for('login') }}" style="color: var(--forest); font-weight:700;">log in</a> or <a href="{{ url_for('signup') }}" style="color: var(--forest); font-weight:700;">sign up</a> to create or join a carpool.</p>
+        {% endif %}
+
+        {% if 'join_message' in session %}
+        <div class="alert alert-success"><i class="fa-solid fa-circle-check"></i> {{ session.pop('join_message') }}</div>
+        {% endif %}
+
+        <h3 style="margin-top:40px;">Available Carpools</h3>
+        <div class="carpool-grid">
+            {% for carpool in carpools %}
+            <div class="carpool-card">
+                <h4>{{ carpool.name }}</h4>
+                <div class="carpool-route"><i class="fa-solid fa-location-dot"></i> {{ carpool.pickup_location }} &rarr; {{ carpool.destination }}</div>
+                <div class="carpool-meta">
+                    <span class="tag"><i class="fa-regular fa-clock"></i> {{ carpool.departure_time }}</span>
+                    <span class="tag"><i class="fa-solid fa-chair"></i> {{ carpool.available_seats }} seats</span>
+                    <span class="tag">&#8377;{{ carpool.cost_per_person | round(2) }}/person</span>
+                </div>
+                {% if session.user_id %}
+                <form method="post" action="{{ url_for('join_carpool', carpool_id=carpool.id) }}">
+                    <button type="submit" class="btn btn-secondary btn-block">Join</button>
+                </form>
+                {% else %}
+                <p style="font-size:0.85rem; margin:0;">Please <a href="{{ url_for('login') }}" style="color: var(--forest); font-weight:700;">log in</a> to join.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

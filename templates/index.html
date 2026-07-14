@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}EcoSphere – Make Every Journey Greener{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-copy reveal in-view">
+            <div class="eyebrow">EcoSphere</div>
+            <h1>Make every journey <em>greener</em>.</h1>
+            <p class="lead">Track your carbon footprint, reduce emissions through carpooling, and build sustainable habits for a better tomorrow.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('calculate') }}" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-calculator"></i> Calculate Footprint
+                </a>
+                <a href="{{ url_for('learn_more') }}" class="btn btn-outline btn-lg">
+                    Learn More
+                </a>
+            </div>
+            {% if session.user_id %}
+            <form action="{{ url_for('logout') }}" method="post" style="margin-top: 20px;">
+                <button type="submit" class="btn btn-danger">Logout</button>
+            </form>
+            {% endif %}
+        </div>
+        <div class="hero-art">
+            <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+                <g class="ring-pulse" fill="none" stroke="#4f7a63" stroke-width="1.5">
+                    <circle cx="210" cy="210" r="70" opacity="0.85"></circle>
+                    <circle cx="210" cy="210" r="115" opacity="0.6"></circle>
+                    <circle cx="210" cy="210" r="160" opacity="0.4"></circle>
+                    <circle cx="210" cy="210" r="200" opacity="0.25"></circle>
+                </g>
+                <g class="leaf-float">
+                    <path d="M210 140c40 0 72 32 72 72 0 4 0 8-1 12-4-2-8-3-13-3-40 0-72 32-72 72-4 1-8 1-12 1-40 0-72-32-72-72s32-72 72-72c8 0 16 1 23 4-3-40 3-14 3-14z" fill="#dd9a35"></path>
+                    <path d="M210 148v144" stroke="#16342a" stroke-width="4" stroke-linecap="round"></path>
+                </g>
+                <circle cx="210" cy="210" r="8" fill="#16342a"></circle>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-media reveal">
+                <img src="{{ url_for('static', filename='green.jpeg') }}" alt="Green landscape">
+            </div>
+            <div class="reveal">
+                <div class="eyebrow">About EcoSphere</div>
+                <h2>One platform for a lower-carbon life</h2>
+                <p>EcoSphere brings together everything you need to understand and shrink your environmental impact — a carbon footprint calculator, a carpool network, and practical sustainability guidance, all in one place.</p>
+                <ul class="about-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Measure your emissions across travel, energy, and diet</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Match with nearby carpools to cut commute emissions</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Get tailored tips to keep improving over time</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="section alt" id="features">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow" style="justify-content:center;">Features</div>
+            <h2>Everything you need to live lighter</h2>
+            <p>A small set of tools, built to work together.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h3>Carbon Footprint Calculator</h3>
+                <p>See exactly where your emissions come from and how you compare.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-car-side"></i></div>
+                <h3>Carpool Matching</h3>
+                <p>Share rides with people heading your way and split the cost.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>Sustainability Tips</h3>
+                <p>Practical, everyday changes ranked by the impact they make.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Personal Dashboard</h3>
+                <p>Track your carbon score and progress at a glance.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-user"></i></div>
+                <h3>User Profiles</h3>
+                <p>Build a profile that shows off your sustainability journey.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="section dark">
+    <div class="container">
+        <div class="section-head reveal" style="max-width: 560px;">
+            <div class="eyebrow" style="justify-content:center;">Community Impact</div>
+            <h2>Growing, together</h2>
+        </div>
+        <div class="stats-grid reveal">
+            <div>
+                <div class="stat-num"><span data-count-to="100" data-suffix="+">0</span></div>
+                <div class="stat-label">Footprints Calculated</div>
+            </div>
+            <div>
+                <div class="stat-num"><span data-count-to="50" data-suffix="+">0</span></div>
+                <div class="stat-label">Carpool Trips</div>
+            </div>
+            <div>
+                <div class="stat-num"><span data-count-to="300" data-suffix="kg">0</span></div>
+                <div class="stat-label">Estimated CO&#8322; Saved</div>
+            </div>
+            <div>
+                <div class="stat-num"><span data-count-to="20" data-suffix="+">0</span></div>
+                <div class="stat-label">Eco Tips</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works -->
+<section class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow" style="justify-content:center;">How It Works</div>
+            <h2>Five steps to a lighter footprint</h2>
+        </div>
+        <div class="steps-row reveal">
+            <div class="step">
+                <div class="step-index">1</div>
+                <h4>Register</h4>
+                <p>Create your free account.</p>
+            </div>
+            <div class="steps-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="step">
+                <div class="step-index">2</div>
+                <h4>Calculate</h4>
+                <p>Answer a few questions about your habits.</p>
+            </div>
+            <div class="steps-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="step">
+                <div class="step-index">3</div>
+                <h4>Get Suggestions</h4>
+                <p>See where you can cut emissions most.</p>
+            </div>
+            <div class="steps-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="step">
+                <div class="step-index">4</div>
+                <h4>Join Carpool</h4>
+                <p>Find a ride that matches your route.</p>
+            </div>
+            <div class="steps-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="step">
+                <div class="step-index">5</div>
+                <h4>Reduce Emissions</h4>
+                <p>Track your progress over time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Sustainable Living Matters -->
+<section class="section alt">
+    <div class="container">
+        <div class="matter-grid">
+            <div class="reveal">
+                <div class="eyebrow">Why It Matters</div>
+                <h2>Why sustainable living matters</h2>
+                <p>Small, consistent choices add up. Here's what's at stake — and what changes when enough of us act.</p>
+                <div class="matter-points">
+                    <div class="matter-point">
+                        <div class="num">01</div>
+                        <div>
+                            <h4 style="margin-bottom:4px;">Climate stability</h4>
+                            <p style="margin:0;">Cutting personal emissions helps slow the buildup of greenhouse gases driving climate change.</p>
+                        </div>
+                    </div>
+                    <div class="matter-point">
+                        <div class="num">02</div>
+                        <div>
+                            <h4 style="margin-bottom:4px;">Healthier communities</h4>
+                            <p style="margin:0;">Less driving and cleaner energy mean less air pollution where people live and work.</p>
+                        </div>
+                    </div>
+                    <div class="matter-point">
+                        <div class="num">03</div>
+                        <div>
+                            <h4 style="margin-bottom:4px;">Real savings</h4>
+                            <p style="margin:0;">Carpooling, efficient energy use, and less waste tend to save money as a side effect.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="matter-media reveal">
+                <img src="{{ url_for('static', filename='reduce.jpg') }}" alt="Sustainable living">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Developer -->
+<section class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <div class="eyebrow" style="justify-content:center;">Developer</div>
+            <h2>Built by</h2>
+        </div>
+        <div class="developer-card reveal">
+            <img src="{{ url_for('static', filename='user.jpg') }}" alt="Harsh Singh">
+            <div>
+                <h3>Harsh Singh</h3>
+                <div class="developer-role">Full-Stack Developer</div>
+                <p style="margin:0;">Designed and built EcoSphere as a Flask project to make carbon tracking and carpooling simple.</p>
+                <div class="developer-social">
+                    <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
